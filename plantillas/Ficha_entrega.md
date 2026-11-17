@@ -1,6 +1,6 @@
 # Entrega del equipo
 
-Completar en el repositorio propio. Este archivo de la base todavía no constituye una entrega.
+Completen esta ficha en el repositorio del equipo antes de etiquetar la versión final. [04 · Entrega del proyecto](../instrucciones/04-ENTREGA.md)
 
 - Proyecto e integrantes:
 - URL del repositorio GitHub:

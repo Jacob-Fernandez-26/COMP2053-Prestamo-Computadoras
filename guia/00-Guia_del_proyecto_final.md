@@ -1,6 +1,6 @@
-# Desarrollo de una aplicación fullstack de reservas
+# Desarrollo de una aplicación Fullstack de Reservas
 
-Guía de clase en formato de tutorial para estudiantes del curso COMP2053 Fullstack Development.
+Tutorial para estudiantes del curso COMP2053 Fullstack Development.
 
 Trabajarán en equipos de dos o tres personas para construir una aplicación que capture datos, compruebe disponibilidad, registre reservas y produzca un resumen diario. Elegirán uno de tres contextos. Los tres usan el mismo código y exactamente tres tablas. Al terminar, publicarán obligatoriamente el código en un repositorio de GitHub del equipo, entregarán una versión reproducible y explicarán sus decisiones mediante un video con demostración y un PowerPoint que pueda entenderse por sí solo.
 
@@ -11,6 +11,8 @@ Luego de leer esta sección, lee detalladamente las secciones 2 a 6. Después de
 La carpeta `codigo` contiene una implementación completa de referencia, incluidos los SQL y las pruebas. Puedes ejecutarla al inicio para observar el resultado. Para aprender, construye tu copia por etapas, explica los fragmentos y realiza las pequeñas actividades señaladas. El código completo evita que una dificultad de transcripción detenga el aprendizaje. Copiarlo sin comprenderlo no demuestra las destrezas de la unidad.
 
 **Ruta de trabajo.** Elegir proyecto; crear el repositorio del equipo en GitHub; acordar tareas; diseñar datos; crear base; conectar Flask; construir API; integrar interfaz; probar; documentar y presentar.
+
+Las rutas de esta guía parten de la carpeta principal del repositorio. En instrucciones/ encontrarán [01-INICIO.md](../instrucciones/01-INICIO.md) para formar el equipo, [02-INSTALACION.md](../instrucciones/02-INSTALACION.md) para ejecutar la aplicación, [03-PRUEBAS.md](../instrucciones/03-PRUEBAS.md) para la etapa 7 y [04-ENTREGA.md](../instrucciones/04-ENTREGA.md) para la etapa 8.
 
 **Cómo retomar después de una pausa.** Deja escrito: archivo que estabas editando, último paso que funcionó, error pendiente y siguiente acción concreta. Al regresar, ejecuta primero la última comprobación que pasó.
 
@@ -48,7 +50,7 @@ Al finalizar podrás:
 - **B · Computadoras.** Se presta una unidad identificable durante una hora. EQ001 y EQ002 son unidades diferentes aunque tengan el mismo sistema operativo. El prototipo no administra entrega física, devolución tardía ni multas.
 - **C · Tutorías.** Cada tutor aparece una sola vez y atiende una sola materia en este prototipo. La opción del formulario muestra nombre y materia, por lo que elegirla selecciona ambos. No dupliques al mismo tutor con otra materia: eso permitiría reservar a la misma persona dos veces. Administrar varias materias por tutor necesitaría rediseñar el modelo y queda fuera de esta unidad.
 
-**Elección del equipo de trabajo.** Escriban el proyecto, sus integrantes y una razón relacionada con sus intereses. La opción elegida no cambia la cantidad de funcionalidades, las pruebas ni los puntos disponibles.
+**Elección del equipo de trabajo.** Seleccionen el proyecto, sus integrantes y una razón relacionada con sus intereses. La opción elegida no cambia la cantidad de funcionalidades, las pruebas ni los puntos disponibles.
 
 ### ¿Qué es un .env?
 
@@ -75,7 +77,7 @@ El producto mínimo debe permitir registrar personas, mostrar recursos con su ca
 
 Reglas que todos los equipos deben implementar:
 
-- Cada reserva dura exactamente 60 minutos. Comienza en una hora exacta entre las 08:00 y las 16:00; la última termina a las 17:00.
+- Cada reserva en la base de datos dura exactamente 60 minutos. Comienza en una hora exacta entre las 08:00 y las 16:00; la última termina a las 17:00.
 - Todos los días tienen el mismo horario en este modelo simplificado. Se aceptan fechas desde hoy hasta hoy más 30 días, inclusive, y solo bloques que todavía no han comenzado.
 - Todas las horas corresponden a Puerto Rico. La base usa `DATETIME` local bajo esta convención. La interfaz no debe convertir estas cadenas mediante la zona del navegador.
 - Un recurso admite una reserva por hora. Una persona solicitante también admite una reserva por hora, aunque intente elegir otro recurso.
@@ -89,7 +91,7 @@ Reglas que todos los equipos deben implementar:
 
 ## 5 Organización equitativa del equipo
 
-Usen `plantillas/Bitacora_equipo.md`. Dividan el trabajo en entregables comprobables. Una tarea incluye implementación, una comprobación y revisión de otra persona. Los puntos de esfuerzo sirven para balancear carga relativa; no son horas ni nota.
+Usen [plantillas/Bitacora_equipo.md](../plantillas/Bitacora_equipo.md). Dividan el trabajo en entregables comprobables. Una tarea incluye implementación, una comprobación y revisión de otra persona. Los puntos de esfuerzo sirven para balancear carga relativa; no son horas ni nota.
 
 | Tarea de tres puntos | Entregable | Equipo de 2 | Equipo de 3 |
 |---|---|---|---|
@@ -137,11 +139,11 @@ El diseño ofrece opciones de participación, representación y expresión, en c
 
 **Recorrido de una reserva.** Formulario del navegador; `fetch` con JSON; ruta Flask; validación; transacción SQLAlchemy; INSERT en la base; respuesta 201; actualización del DOM y del resumen. La respuesta de error interrumpe el guardado y explica qué corregir.
 
-**Acciones.** Desde el primer encuentro, sigan `INICIO.md` para crear el repositorio del equipo y clonarlo. Elaboren un boceto con tres secciones: registrar persona, crear reserva y consultar/cancelar. Escriban una historia: “Como persona operadora, quiero reservar un recurso para un estudiante en una hora disponible, para evitar asignaciones duplicadas”. Su aceptación exige una fila nueva, una confirmación y el bloqueo de la hora.
+**Acciones.** Desde el primer encuentro, sigan [instrucciones/01-INICIO.md](../instrucciones/01-INICIO.md) para crear el repositorio del equipo y clonarlo. Elaboren un boceto con tres secciones: registrar persona, crear reserva y consultar/cancelar. Escriban una historia: “Como persona operadora, quiero reservar un recurso para un estudiante en una hora disponible, para evitar asignaciones duplicadas”. Su aceptación exige una fila nueva, una confirmación y el bloqueo de la hora.
 
 Instalen Git, creen o comprueben sus cuentas de GitHub, instalen Python 3.11 o posterior, un editor y MySQL 8.4 o MariaDB 10.11 o posterior. Las versiones de las dependencias fijadas en `requirements.txt` son una base de referencia, no una afirmación de que sean las más recientes.
 
-Estructura mínima entregable:
+Archivos que encontrarás en la carpeta codigo:
 
 ```text
 codigo/
@@ -150,7 +152,6 @@ codigo/
   requirements.txt
   .env.example
   .gitignore
-  README.md
   templates/index.html
   static/app.js
   static/styles.css
@@ -532,9 +533,9 @@ Prueben con dos reservas en recursos distintos. Al seleccionar uno, debe quedar 
 
 Para P11, abran dos pestañas y preparen el mismo bloque con personas distintas. Envíen casi simultáneamente. Verifiquen además en SQL que el conteo del recurso y hora sea uno. Un intento secuencial demuestra unicidad, pero no sustituye la comprobación con solicitudes concurrentes. Registren cuál hicieron.
 
-**Prueba de instalación por otra persona.** Una persona que no configuró inicialmente debe seguir el README, usar una base nueva y demostrar una reserva completa. No borren una base existente solo para repetir el ensayo; utilicen una copia del SQL con un nuevo nombre y documenten el cambio temporal.
+**Prueba de instalación por otra persona.** Una persona que no configuró inicialmente debe seguir [instrucciones/02-INSTALACION.md](../instrucciones/02-INSTALACION.md), usar una base nueva y demostrar una reserva completa. No borren una base existente solo para repetir el ensayo; utilicen una copia del SQL con un nuevo nombre y documenten el cambio temporal.
 
-**Revisión cruzada.** Cada integrante explica una ruta escrita por otra persona y propone una prueba que podría hacerla fallar. Registren resultado esperado, observado, responsable y corrección en `plantillas/Plan_pruebas.md`. No escriban “todo funciona” sin evidencia.
+**Revisión cruzada.** Cada integrante explica una ruta escrita por otra persona y propone una prueba que podría hacerla fallar. Registren resultado esperado, observado, responsable y corrección en [plantillas/Plan_pruebas.md](../plantillas/Plan_pruebas.md). No escriban “todo funciona” sin evidencia.
 
 **Comprobación.** El equipo completa la matriz, distingue resultados automáticos de manuales y resuelve los defectos que impiden el flujo principal. Un defecto pendiente se declara con su efecto y forma de reproducirlo.
 
@@ -551,13 +552,13 @@ Para P11, abran dos pestañas y preparen el mismo bloque con personas distintas.
 - La entrega principal y obligatoria es el enlace al repositorio GitHub del equipo, la etiqueta `v1.0-entrega` y el SHA del commit evaluado.
 - El ZIP sirve como copia de respaldo y no sustituye el repositorio.
 
-Mantengan esta organización:
+Al preparar la entrega, añadan sus evidencias a la copia del equipo con esta organización:
 
 ```text
 Equipo_Proyecto/
   codigo/                 Código completo y SQL de la variante
   documentacion/
-    README.md             Puede enlazar al README de codigo
+    README.md             Enlaza a instrucciones/02-INSTALACION.md
     diagrama_datos.png    O diagrama legible dentro del PPTX
     bitacora.md
     pruebas.md
@@ -572,13 +573,13 @@ Pueden conservar los tres SQL como referencia, pero señalen claramente cuál se
 
 **Personalización requerida.** Incorporen el cuarto recurso de la etapa 2 y el filtro de la etapa 6, adapten el título y los ejemplos a su contexto, documenten una decisión de UX y añadan al menos una prueba propia a la matriz. No se pide ampliar la cantidad de tablas ni construir funcionalidades extras. Las extensiones no sustituyen los requisitos mínimos.
 
-**Comprobación final.** Una persona externa al paso de configuración puede seguir el README. Los enlaces del video funcionan con los permisos de acceso del docente. El PowerPoint explica la solución sin reproducir el video. Todos verifican el contenido del ZIP antes de enviarlo.
+**Comprobación final.** Una persona que no configuró la aplicación puede instalarla siguiendo [instrucciones/02-INSTALACION.md](../instrucciones/02-INSTALACION.md). Los enlaces del video funcionan con los permisos de acceso del docente. El PowerPoint explica la solución sin reproducir el video. Todos verifican el contenido del ZIP antes de enviarlo.
 
 ### Repositorio GitHub obligatorio y copia de la base
 
 Cada equipo mantiene un único repositorio de proyecto en GitHub. Una persona lo crea y añade a sus compañeros como colaboradores; el docente debe poder leerlo durante la evaluación. Puede ser privado con acceso al docente o público si el equipo así lo decide. No publiquen datos personales, credenciales ni grabaciones de integrantes sin el acuerdo correspondiente. El video puede alojarse en el servicio autorizado por el curso y enlazarse desde el repositorio.
 
-El docente comparte la base como repositorio o como paquete descargable. `INICIO.md` explica cómo crear el repositorio GitHub del equipo en ambos casos. Contiene el tutorial, el código de referencia, los SQL y las plantillas. Si está configurado como plantilla, seleccionen **Use this template**, luego **Create a new repository**, asignen un nombre como `equipo-03-reservas-salas` y creen una copia bajo la cuenta o la organización acordada. Si usan un fork en su lugar, identifiquen que es una derivación y mantengan la atribución. No entreguen el enlace al repositorio del profesor como si fuera el trabajo del equipo.
+El docente comparte la base como repositorio o como paquete descargable. [instrucciones/01-INICIO.md](../instrucciones/01-INICIO.md) explica cómo crear el repositorio GitHub del equipo en ambos casos. Contiene el tutorial, el código de referencia, los SQL y las plantillas. Si está configurado como plantilla, seleccionen **Use this template**, luego **Create a new repository**, asignen un nombre como `equipo-03-reservas-salas` y creen una copia bajo la cuenta o la organización acordada. Si usan un fork en su lugar, identifiquen que es una derivación y mantengan la atribución. No entreguen el enlace al repositorio del profesor como si fuera el trabajo del equipo.
 
 Clonen su propio repositorio. Sustituyan los marcadores de estos comandos por su URL y nombre reales:
 
@@ -617,7 +618,7 @@ git push origin v1.0-entrega
 git rev-parse HEAD
 ```
 
-Completen `ENTREGA.md` con los integrantes, enlaces a pull requests, revisiones y nombre de la etiqueta antes del último commit. Después de etiquetar, entreguen la URL de GitHub, la etiqueta y el SHA que imprimió `git rev-parse HEAD` en el espacio de entrega del curso. Así el SHA identifica exactamente el contenido evaluado. El PowerPoint y el video deben corresponder a ese commit. Si necesitan corregir después de entregar, acuerden una nueva etiqueta; no muevan silenciosamente la anterior. Un repositorio vacío, un ZIP subido como único archivo o un enlace sin acceso no permiten verificar el desarrollo. Mantengan el código fuente visible en sus carpetas.
+Completen [plantillas/Ficha_entrega.md](../plantillas/Ficha_entrega.md) con los integrantes, enlaces a pull requests, revisiones y nombre de la etiqueta antes del último commit. Después de etiquetar, entreguen la URL de GitHub, la etiqueta y el SHA que imprimió `git rev-parse HEAD` en el espacio de entrega del curso. Así el SHA identifica exactamente el contenido evaluado. El PowerPoint y el video deben corresponder a ese commit. Si necesitan corregir después de entregar, acuerden una nueva etiqueta; no muevan silenciosamente la anterior. Un repositorio vacío, un ZIP subido como único archivo o un enlace sin acceso no permiten verificar el desarrollo. Mantengan el código fuente visible en sus carpetas.
 
 Fuente para el procedimiento: [repositorios desde una plantilla](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) y [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow). El esquema de entrega y las evidencias individuales son requisitos de esta actividad.
 
@@ -638,7 +639,7 @@ Guion sugerido:
 
 **IMPORTANTE: En la demo usen una fecha futura, un motivo ficticio y dos personas.** Muestren al menos una solicitud HTTP con estado y respuesta. Si necesitan enviar un conflicto que la interfaz ya bloquea, expliquen cómo lo provocan desde una segunda pestaña o la consola. No sustituyan el flujo completo por capturas estáticas.
 
-El PowerPoint tendrá unas diez diapositivas. La plantilla adjunta ofrece el orden y preguntas de apoyo; el equipo sustituye las indicaciones por evidencia de su proyecto. Cada captura lleva una explicación. El lector no debe depender de lo que se dijo en el video.
+El PowerPoint tendrá unas diez diapositivas. La plantilla [plantillas/Plantilla_presentacion.pptx](../plantillas/Plantilla_presentacion.pptx) ofrece el orden y preguntas de apoyo; el equipo sustituye las indicaciones por evidencia de su proyecto. Cada captura lleva una explicación. El lector no debe depender de lo que se dijo en el video.
 
 1. **Identificación**: nombre, contexto, integrantes y enlace al código y al video.
 2. **Problema y alcance**: quién usa el panel, qué resuelve y qué queda fuera.
@@ -734,4 +735,4 @@ Esta secuencia, sus actividades y rúbricas son una propuesta docente para el co
 - SQLAlchemy. [Definición de restricciones](https://docs.sqlalchemy.org/en/20/core/constraints.html).
 - MySQL. [Restricciones PRIMARY KEY y UNIQUE](https://dev.mysql.com/doc/refman/8.4/en/constraint-primary-key.html).
 
-Fuentes consultadas el 10 de noviembre de 2026. Revisa `VERIFICACION.md` para conocer qué se ejecutó al preparar el material y qué debe comprobarse en el laboratorio.
+Fuentes consultadas el 10 de noviembre de 2026. Revisa [instrucciones/03-PRUEBAS.md](../instrucciones/03-PRUEBAS.md) para conocer qué se ejecutó al preparar el material y qué debe comprobarse en el laboratorio.

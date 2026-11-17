@@ -1,19 +1,15 @@
-# comp2053
-COMP 2053 Fullstack Development
+# COMP 2053 · Proyecto final de Fullstack Development
 
-## Proyecto fullstack de reservas
+En equipos de dos o tres, desarrollarán una aplicación para reservar salas, prestar computadoras por hora o concertar tutorías. **Empiecen por las secciones 1 a 6 de la guía.** Allí elegirán un proyecto y acordarán cómo repartirse el trabajo.
 
-Construyan en pareja o en un trío una aplicación para reservar salas, prestar computadoras por hora o concertar tutorías. Los tres proyectos comparten las tablas `personas`, `recursos` y `reservas`. El catálogo y las etiquetas cambian según el proyecto elegido.
+| Orden | Qué hacer | Qué abrir |
+|---|---|---|
+| 00 | Elegir el proyecto y consultar el tutorial durante las ocho etapas. | [Guía en GitHub](guia/00-Guia_del_proyecto_final.md) · [La misma guía en Word](guia/00-Guia_del_proyecto_final.docx) |
+| 01 | Crear el repositorio del equipo y registrar los primeros acuerdos. | [Inicio del proyecto](instrucciones/01-INICIO.md) |
+| 02 | Instalar la base elegida y ejecutar Flask. Volver al tutorial para desarrollar las etapas 3 a 6. | [Instalación y ejecución](instrucciones/02-INSTALACION.md) |
+| 03 | En la etapa 7, probar el trabajo del equipo y registrar los resultados. | [Pruebas e integración](instrucciones/03-PRUEBAS.md) |
+| 04 | En la etapa 8, preparar la presentación y entregar la versión evaluada en GitHub. | [Entrega del proyecto](instrucciones/04-ENTREGA.md) |
 
-**Para empezar**, lean las secciones 2 a 6 de la guía: allí elegirán proyecto, acordarán cómo repartir las tareas y organizarán su ritmo de trabajo. Después, sigan [Inicio del proyecto](INICIO.md) para preparar el repositorio de su equipo.
+Los archivos que completarán como equipo están en [plantillas](plantillas/), incluida la [plantilla de PowerPoint](plantillas/Plantilla_presentacion.pptx). La aplicación y sus pruebas están en [codigo](codigo/) y los scripts de base de datos están en [codigo/sql](codigo/sql/).
 
-| Qué necesitan | Dónde encontrarlo |
-|---|---|
-| Guía instruccional del proyecto final: ocho etapas y dos rúbricas | [Leer en GitHub](Leccion_fullstack.md) o [abrir la versión de Word](Gu%C3%ADa%20instruccional%20del%20Proyecto%20Final.docx) |
-| Instalar y ejecutar la referencia con Flask | [Instrucciones de instalación](codigo/README.md) |
-| Crear las tablas e insertar datos ficticios | [Scripts SQL para las tres variantes](codigo/sql/) |
-| Distribuir el trabajo y anotar las pruebas | [Plantillas de trabajo](plantillas/) |
-| Preparar un resumen que se entienda sin ver el video | [Plantilla de PowerPoint](Plantilla_presentacion.pptx) |
-| Identificar la versión entregada | [Ficha del equipo](ENTREGA.md) |
-
-La primera nota evalúa el video con la aplicación en ejecución y el PowerPoint que explica el proyecto. La segunda nota evalúa el código, la instalación y el funcionamiento del proyecto. Cada nota vale 100 puntos. La entrega requiere una URL de GitHub accesible al docente y la versión que aparece en el video.
+La presentación con demostración en video y PowerPoint vale 100 puntos. El desarrollo y funcionamiento de la aplicación se evalúa por separado sobre 100 puntos. [Consultar las dos rúbricas](guia/00-Guia_del_proyecto_final.md#16-dos-notas-independientes)

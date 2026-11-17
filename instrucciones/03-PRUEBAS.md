@@ -1,4 +1,13 @@
-# Verificación del material de referencia
+# 03 · Pruebas e integración
+
+Abran esta lectura al llegar a la etapa 7. Van a comprobar que otra persona puede instalar su proyecto y completar una reserva desde el formulario.
+
+1. Preparen el [registro de pruebas](../plantillas/Plan_pruebas.md). Anoten la variante, el motor y su versión, el navegador y quién hará cada comprobación.
+2. En una terminal abierta en `codigo/` y con el entorno de Python del proyecto, ejecuten `python -m pytest -q`. En Windows pueden usar `.venv\Scripts\python.exe -m pytest -q`. Guarden el resultado.
+3. Busquen los casos P1 a P14 en la [etapa 7 de la guía](../guia/00-Guia_del_proyecto_final.md#13-etapa-7---probar-e-integrar). Usen su instalación de MySQL o MariaDB y el navegador para verificar los casos de integración e interfaz. Registren lo observado y añadan al menos una prueba propia.
+4. Pidan a otro integrante que siga [02 · Instalación y ejecución](02-INSTALACION.md) con una base nueva. Comprueben juntos que los datos de una reserva se conservan al recargar. Anoten los ajustes necesarios y repitan las pruebas afectadas.
+
+## Resultados de la verificación del material de referencia
 
 Preparado el 10 de noviembre de 2026.
 
@@ -11,3 +20,5 @@ Preparado el 10 de noviembre de 2026.
 - Las pruebas del servidor no constituyen una auditoría completa de accesibilidad. La matriz pide comprobar teclado, foco, pantalla estrecha y zoom en el navegador del laboratorio.
 
 Las verificaciones se refieren al código de referencia, no a futuras modificaciones de los equipos.
+
+**Siguiente lectura** · [04 · Entrega del proyecto](04-ENTREGA.md)
