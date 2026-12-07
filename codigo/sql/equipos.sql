@@ -41,4 +41,5 @@ INSERT INTO personas (nombre, email) VALUES
 INSERT INTO recursos (nombre, categoria) VALUES
   ('Laptop EQ001', 'Windows'),
   ('Laptop EQ002', 'Linux'),
-  ('Laptop EQ003', 'Windows');
+  ('Laptop EQ003', 'Windows'),
+  ('Laptop EQ004', 'Linux');

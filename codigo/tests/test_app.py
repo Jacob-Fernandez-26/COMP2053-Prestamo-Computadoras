@@ -121,3 +121,61 @@ def test_claves_foraneas_y_tres_tablas(client):
         with pytest.raises(IntegrityError):
             db.session.commit()
         db.session.rollback()
+
+
+def test_capacidad_cuatro_computadoras(client):
+    # Agregar dos recursos para completar cuatro computadoras.
+    with client.application.app_context():
+        db.session.add_all([
+            Recurso(nombre="Laptop EQ003", categoria="Windows"),
+            Recurso(nombre="Laptop EQ004", categoria="Linux")
+        ])
+        db.session.commit()
+
+    # Verificar que existen cuatro recursos.
+    recursos = client.get("/api/recursos")
+    assert recursos.status_code == 200
+    assert len(recursos.json) == 4
+
+    # Verificar la capacidad diaria sin reservas.
+    resumen = client.get("/api/resumen?fecha=2030-04-02")
+    assert resumen.status_code == 200
+    assert resumen.json["capacidad"] == 36
+    assert resumen.json["total"] == 0
+    assert resumen.json["porcentaje"] == 0
+
+    # Crear una reserva para la cuarta computadora.
+    respuesta = client.post(
+        "/api/reservas",
+        json=reserva(recurso_id=4)
+    )
+    assert respuesta.status_code == 201
+
+    # Verificar el resumen despues de crear la reserva.
+    resumen = client.get("/api/resumen?fecha=2030-04-02").json
+
+    assert resumen["total"] == 1
+    assert resumen["capacidad"] == 36
+    assert resumen["porcentaje"] == 2.8
+    assert len(resumen["por_recurso"]) == 4
+
+    # Verificar el filtro de la cuarta computadora.
+    filtradas = client.get(
+        "/api/reservas?fecha=2030-04-02&recurso_id=4"
+    )
+    assert filtradas.status_code == 200
+    assert len(filtradas.json) == 1
+
+    # Verificar que otra computadora no tiene reservas.
+    assert client.get(
+        "/api/reservas?fecha=2030-04-02&recurso_id=1"
+    ).json == []
+
+    # Cancelar la reserva y comprobar el resumen.
+    rid = respuesta.json["id"]
+    assert client.delete(f"/api/reservas/{rid}").status_code == 204
+
+    resumen = client.get("/api/resumen?fecha=2030-04-02").json
+    assert resumen["total"] == 0
+    assert resumen["capacidad"] == 36
+    assert resumen["porcentaje"] == 0

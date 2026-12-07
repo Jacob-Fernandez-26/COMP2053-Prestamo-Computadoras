@@ -61,8 +61,24 @@ async function horarios() {
 
 async function listar() {
   const turno = ++consultaLista;
-  const params = new URLSearchParams({fecha: $("fecha").value});
-  const [reservas, resumen] = await Promise.all([api(`/api/reservas?${params}`), api(`/api/resumen?${params}`)]);
+  const filtro = $("filtro-recurso").value;
+
+  const paramsReservas = new URLSearchParams({
+    fecha: $("fecha").value
+  });
+
+  const paramsResumen = new URLSearchParams({
+    fecha: $("fecha").value
+  });
+
+  if (filtro) {
+    paramsReservas.set("recurso_id", filtro);
+  }
+
+  const [reservas, resumen] = await Promise.all([
+    api(`/api/reservas?${paramsReservas}`),
+    api(`/api/resumen?${paramsResumen}`)
+  ]);
   if (turno !== consultaLista) return;
   $("resumen").textContent = `${resumen.fecha}: ${resumen.total} reservas de ${resumen.capacidad} bloques diarios (${resumen.porcentaje} %).`;
   $("por-recurso").replaceChildren();
@@ -73,9 +89,13 @@ async function listar() {
   }
   $("reservas").replaceChildren();
   if (!reservas.length) {
-    const li = document.createElement("li");
-    li.textContent = "No hay reservas para esta fecha.";
-    $("reservas").append(li);
+  const li = document.createElement("li");
+
+  li.textContent = filtro
+    ? "No hay reservas para la computadora seleccionada en esta fecha."
+    : "No hay reservas para esta fecha.";
+
+  $("reservas").append(li);
   }
   for (const r of reservas) {
     const li = document.createElement("li");
@@ -136,10 +156,22 @@ $("fecha").addEventListener("change", () => {
 });
 $("ver-horarios").addEventListener("click", () => horarios().catch((e) => informar(e.message, true)));
 $("actualizar").addEventListener("click", () => listar().catch((e) => informar(e.message, true)));
-
+$("filtro-recurso").addEventListener("change", () => {
+  listar().catch((e) => informar(e.message, true));
+});
 async function iniciar() {
   const recursos = await api("/api/recursos");
-  for (const r of recursos) $("recurso").add(new Option(`${r.nombre} — ${r.categoria}`, r.id));
+
+  for (const r of recursos) {
+    $("recurso").add(
+      new Option(`${r.nombre} — ${r.categoria}`, r.id)
+    );
+
+    $("filtro-recurso").add(
+      new Option(`${r.nombre} — ${r.categoria}`, r.id)
+    );
+  }
+
   await Promise.all([cargarPersonas(), listar()]);
 }
 iniciar().catch((error) => informar(error.message, true));
