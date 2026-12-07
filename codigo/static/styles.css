@@ -1,24 +1,345 @@
-:root { font-family: system-ui, sans-serif; color: #182330; background: #fff; line-height: 1.6; }
-body { margin: 0 auto; padding: 1.25rem; max-width: 68rem; }
-h1 { line-height: 1.2; font-size: clamp(1.7rem, 5vw, 2.4rem); }
-h2 { line-height: 1.3; margin-top: 0; }
-header, footer { padding-block: 1rem; }
-main { display: grid; gap: 1.5rem; }
-section { border-top: 2px solid #c7ced5; padding-top: 1.5rem; min-width: 0; }
-form { display: grid; gap: .6rem; }
-label { font-weight: 650; }
-input, select, textarea, button { font: inherit; box-sizing: border-box; min-height: 2.8rem; padding: .55rem; }
-input, select, textarea { width: 100%; border: 1px solid #596979; border-radius: .2rem; color: inherit; background: #fff; }
-button { color: white; background: #174a72; border: 2px solid #174a72; border-radius: .2rem; cursor: pointer; }
-button:disabled { opacity: .65; cursor: not-allowed; }
-:focus-visible { outline: 3px solid #9a4c00; outline-offset: 3px; }
-.ayuda { margin: 0 0 .6rem; color: #3f4e5d; }
-#mensaje, #error { margin: 0; grid-column: 1 / -1; white-space: pre-line; }
-#error { color: #8c1621; font-weight: 600; }
-.reservas { padding: 0; list-style: none; }
-.reservas li { padding-block: 1rem; border-bottom: 1px solid #c7ced5; overflow-wrap: anywhere; }
-.reservas p { margin: .3rem 0; }
-.saltar { position: absolute; left: -10000px; }
-.saltar:focus { position: static; }
-@media (min-width: 52rem) { main { grid-template-columns: 1fr 1fr; } section:last-of-type { grid-column: 1 / -1; } }
-/* No hay animaciones ni cambios que dependan exclusivamente de un color. */
+/* =========================================
+   1. Configuración general y colores
+   ========================================= */
+
+:root {
+    font-family: system-ui, sans-serif;
+    color: #182330;
+    background: #edf2f7;
+    line-height: 1.6;
+
+    --azul-oscuro: #153653;
+    --azul-principal: #174a72;
+    --azul-claro: #e8f1fa;
+    --blanco: #ffffff;
+    --borde: #c7d3df;
+    --rojo: #a12632;
+    --verde: #17633b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 auto;
+    padding: 1.25rem;
+    max-width: 75rem;
+}
+
+/* =========================================
+   2. Encabezado y títulos
+   ========================================= */
+
+header {
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+    padding: 2rem;
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+h1 {
+    line-height: 1.2;
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    margin: 0 0 1rem;
+}
+
+header p {
+    margin: 0.4rem 0;
+    color: #e0edf8;
+}
+
+h2 {
+    line-height: 1.3;
+    margin-top: 0;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--borde);
+    color: var(--azul-oscuro);
+}
+
+/* =========================================
+   3. Distribución y tarjetas
+   ========================================= */
+
+main {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+section {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-top: 5px solid var(--azul-principal);
+    border-radius: 12px;
+    padding: 1.5rem;
+    min-width: 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================================
+   4. Formularios
+   ========================================= */
+
+form {
+    display: grid;
+    gap: 0.6rem;
+}
+
+label {
+    font-weight: 650;
+    color: var(--azul-oscuro);
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+    min-height: 2.8rem;
+    padding: 0.65rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #596979;
+    border-radius: 7px;
+    color: inherit;
+    background: var(--blanco);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.ayuda {
+    margin: 0 0 0.6rem;
+    color: #3f4e5d;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   5. Botones
+   ========================================= */
+
+button {
+    color: var(--blanco);
+    background: var(--azul-principal);
+    border: 2px solid var(--azul-principal);
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover:not(:disabled) {
+    background: var(--azul-oscuro);
+    border-color: var(--azul-oscuro);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.reservas button {
+    background: var(--rojo);
+    border-color: var(--rojo);
+}
+
+.reservas button:hover:not(:disabled) {
+    background: #7e1823;
+    border-color: #7e1823;
+}
+
+/* =========================================
+   6. Mensajes del sistema
+   ========================================= */
+
+#mensaje,
+#error {
+    margin: 0;
+    grid-column: 1 / -1;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+#mensaje:empty,
+#error:empty {
+    display: none;
+}
+
+#mensaje:not(:empty) {
+    background: #e4f4eb;
+    color: var(--verde);
+    border: 1px solid #9bc7ae;
+    border-radius: 8px;
+    padding: 1rem;
+    font-weight: 600;
+}
+
+#error:not(:empty) {
+    background: #fce8ea;
+    color: #8c1621;
+    border: 1px solid #d99da3;
+    border-radius: 8px;
+    padding: 1rem;
+    font-weight: 600;
+}
+
+/* =========================================
+   7. Filtro y resumen diario
+   ========================================= */
+
+#filtro-recurso {
+    margin: 0.4rem 0;
+}
+
+#actualizar {
+    margin-top: 0.5rem;
+}
+
+#resumen {
+    background: var(--azul-claro);
+    color: var(--azul-oscuro);
+    border-left: 5px solid var(--azul-principal);
+    border-radius: 8px;
+    padding: 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+#por-recurso {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    padding: 0;
+    list-style: none;
+}
+
+#por-recurso li {
+    background: #f5f8fc;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 1rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   8. Lista de reservas
+   ========================================= */
+
+.reservas {
+    padding: 0;
+    list-style: none;
+}
+
+.reservas li {
+    background: #f8fafc;
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--azul-principal);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.reservas p {
+    margin: 0.3rem 0;
+}
+
+.reservas p:first-child {
+    color: var(--azul-oscuro);
+    font-weight: 700;
+}
+
+.reservas button {
+    margin-top: 0.7rem;
+    max-width: 100%;
+}
+
+/* =========================================
+   9. Pie de página
+   ========================================= */
+
+footer {
+    padding: 1.5rem 1rem;
+    margin-top: 1.5rem;
+    text-align: center;
+    color: #3f4e5d;
+    border-top: 1px solid var(--borde);
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   10. Accesibilidad
+   ========================================= */
+
+:focus-visible {
+    outline: 3px solid #9a4c00;
+    outline-offset: 3px;
+}
+
+.saltar {
+    position: absolute;
+    left: -10000px;
+}
+
+.saltar:focus {
+    position: static;
+    display: inline-block;
+    padding: 0.75rem;
+    background: var(--blanco);
+    color: var(--azul-oscuro);
+}
+
+/* =========================================
+   11. Diseño adaptable (Responsive)
+   ========================================= */
+
+@media (min-width: 52rem) {
+
+    main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    section:last-of-type {
+        grid-column: 1 / -1;
+    }
+
+    #por-recurso {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 36rem) {
+
+    body {
+        padding: 0.75rem;
+    }
+
+    header {
+        padding: 1.25rem;
+    }
+
+    section {
+        padding: 1rem;
+    }
+
+    #por-recurso {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* No hay animaciones ni cambios que dependan
+   exclusivamente de un color. */
